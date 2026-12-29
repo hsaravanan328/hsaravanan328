@@ -26,6 +26,16 @@
 </picture>
 </p>
 
+<!--REPOS:start-->
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/repos-title-dark.svg"><img src="assets/repos-title-light.svg" width="100%" alt="Public repositories"></picture>
+</p>
+<p>
+<a href="https://github.com/hsaravanan328/spendwise_app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-spendwise_app-dark.svg"><img src="assets/repo-spendwise_app-light.svg" width="49%" alt="spendwise_app"></picture></a>
+<a href="https://github.com/hsaravanan328/FDA-Recall"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-FDA-Recall-dark.svg"><img src="assets/repo-FDA-Recall-light.svg" width="49%" alt="FDA-Recall"></picture></a>
+</p>
+<!--REPOS:end-->
+
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">

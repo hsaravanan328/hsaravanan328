@@ -656,8 +656,12 @@ def main():
             write("contributions", th, placeholder(t, "contributions", "What I've contributed this year"))
             write("languages", th, placeholder(t, "languages", "Languages across my repositories"))
             write("activity", th, placeholder(t, "activity", "Recent activity"))
+        # the two public repos seen on the profile page; the first workflow run replaces these with live data
+        write_repos([{"name": "spendwise_app", "description": "Your Spending Assistant", "html_url": f"https://github.com/{USER}/spendwise_app"},
+                     {"name": "FDA-Recall", "description": "", "html_url": f"https://github.com/{USER}/FDA-Recall"}])
         return
     cc, contributed, langs, events, repos = sample() if mode == "--sample" else live()
+    write_repos(repos)
     for th, t in THEMES.items():
         write("heatmap", th, heatmap(t, cc["contributionCalendar"]))
         write("contributions", th, contributions(t, cc, contributed))
