@@ -427,6 +427,10 @@ def contributions(t, cc, contributed_total):
             e[kind] += r["contributions"]["totalCount"]
     rows = sorted(repos.items(), key=lambda kv: -(kv[1]["commits"] + kv[1]["PRs"] * 3))[:6]
     y = 190
+    priv = cc.get("restrictedContributionsCount") or 0
+    if priv:
+        b.append(T(32, 178, f"Plus {priv:,} contribution{'s' if priv != 1 else ''} in private repositories that I can't show here.", 13, "m"))
+        y = 220
     b.append(T(32, y, "Where my work went", 14, "b"))
     if contributed_total:
         b.append(T(W - 32, y, f"Also contributed to {contributed_total} repo{'s' if contributed_total != 1 else ''} owned by others", 12, "m", "end"))
@@ -568,7 +572,7 @@ def api(url, body=None):
 QUERY = """query($login:String!){ user(login:$login){
  contributionsCollection{
   contributionCalendar{ totalContributions weeks{ contributionDays{ date weekday contributionCount contributionLevel } } }
-  totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions
+  totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions restrictedContributionsCount
   commitContributionsByRepository(maxRepositories:10){ repository{ nameWithOwner isPrivate primaryLanguage{ name color } } contributions{ totalCount } }
   pullRequestContributionsByRepository(maxRepositories:10){ repository{ nameWithOwner isPrivate primaryLanguage{ name color } } contributions{ totalCount } }
  }
